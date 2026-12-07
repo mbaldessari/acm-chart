@@ -161,6 +161,8 @@ spec:
                           value: "true"
                         - name: clustergroup-super.clusterGroup.name
                           value: {{ $group.name }}
+                        - name: clustergroup-super.clusterGroup.variantDir
+                          value: {{ $.Values.clusterGroup.name }}
                         {{- range $k, $v := $.Values.extraParametersNested }}
                         - name: clustergroup-super.{{ $k }}
                           value: {{ printf "%s" $v | quote }}

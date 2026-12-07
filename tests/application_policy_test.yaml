@@ -278,7 +278,7 @@ tests:
           value: group-one-clustergroup-policy
         lengthEqual:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].helm.parameters
-          count: 22 # 20 (in the helper) + 1 (global.clusterGroupSuperSubChart) + 1 (clustergroup-super.clusterGroup.name)
+          count: 23 # 20 (in the helper) + 1 (global.clusterGroupSuperSubChart) + 1 (clustergroup-super.clusterGroup.name) + 1 (clustergroup-super.clusterGroup.variantDir)
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy
@@ -331,7 +331,7 @@ tests:
           value: group-one-clustergroup-policy
         lengthEqual:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].helm.parameters
-          count: 22 # 20 (in the helper) + 1 (global.clusterGroupSuperSubChart) + 1 (clustergroup-super.clusterGroup.name)
+          count: 23 # 20 (in the helper) + 1 (global.clusterGroupSuperSubChart) + 1 (clustergroup-super.clusterGroup.name) + 1 (clustergroup-super.clusterGroup.variantDir)
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy

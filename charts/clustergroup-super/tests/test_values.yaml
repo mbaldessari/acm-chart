@@ -25,6 +25,7 @@ global:
 
 clusterGroup:
   name: group-one
+  variantDir: hub
   sharedValueFiles:
     - '/overrides/values-{{ $.Values.global.clusterPlatform }}.yaml'
     - '/overrides/values-{{ $.Values.global.clusterVersion }}-{{ $.Values.clusterGroup.name }}.yaml'

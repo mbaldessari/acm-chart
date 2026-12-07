@@ -114,22 +114,22 @@ tests:
           content: "$patternref/values-global.yaml"
       - contains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-group-one.yaml"
+          content: "$patternref/variants/hub/values-group-one.yaml"
       - contains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-AWS.yaml"
+          content: "$patternref/variants/hub/values-AWS.yaml"
       - contains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-AWS-4.14.yaml"
+          content: "$patternref/variants/hub/values-AWS-4.14.yaml"
       - contains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-AWS-group-one.yaml"
+          content: "$patternref/variants/hub/values-AWS-group-one.yaml"
       - contains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-4.14-group-one.yaml"
+          content: "$patternref/variants/hub/values-4.14-group-one.yaml"
       - contains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-spoke1.yaml"
+          content: "$patternref/variants/hub/values-spoke1.yaml"
       - notContains:
           path: spec.sources[1].helm.valueFiles
           content: "$patternref/values-group-one.yaml"
@@ -146,7 +146,7 @@ tests:
           content: "$patternref/values-group-one.yaml"
       - notContains:
           path: spec.sources[1].helm.valueFiles
-          content: "$patternref/variants/group-one/values-group-one.yaml"
+          content: "$patternref/variants/hub/values-group-one.yaml"
 
   - it: Should pass vpNewFolderDir as helm parameter
     values:

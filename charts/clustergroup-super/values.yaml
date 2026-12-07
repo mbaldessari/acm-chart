@@ -25,6 +25,8 @@ global:
 
 clusterGroup:
   name: ""
+  # Hub's clusterGroup name, used as the variant directory (e.g. "hub")
+  variantDir: ""
   sharedValueFiles: []
   singleArgoCD: false
 
