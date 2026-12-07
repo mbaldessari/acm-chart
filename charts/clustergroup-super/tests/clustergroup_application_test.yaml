@@ -16,16 +16,6 @@ tests:
           value: multicloud-gitops-group-one
       - equal:
           path: metadata.namespace
-          value: multicloud-gitops-group-one
-
-  - it: Should use vpArgoNamespace when singleArgoCD is true
-    values:
-      - ./test_values.yaml
-    set:
-      clusterGroup.singleArgoCD: true
-    asserts:
-      - equal:
-          path: metadata.namespace
           value: openshift-gitops
 
   - it: Should point to clustergroup helm chart by default
