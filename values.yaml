@@ -5,6 +5,8 @@ main:
     channel: "gitops-1.22"
 
 global:
+  # -- When true, only the clustergroup-super subchart renders; when false (default), all parent templates render except the subchart
+  clusterGroupSuperSubChart: false
   # -- List of additional value files to be passed to the pattern
   extraValueFiles: []
   pattern: none

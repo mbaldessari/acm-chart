@@ -1,3 +1,4 @@
+{{- if not .Values.global.clusterGroupSuperSubChart }}
 # TODO: Also create a GitOpsCluster.apps.open-cluster-management.io
 {{- range .Values.clusterGroup.managedClusterGroups }}
 {{- $group := . }}
@@ -245,3 +246,4 @@ spec:
 ---
 {{- end }}
 {{- end }}
+{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}

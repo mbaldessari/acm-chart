@@ -1,0 +1,32 @@
+suite: Test clusterGroupSuperSubChart toggle suppresses parent templates
+templates:
+  - templates/multiclusterhub.yaml
+  - templates/policies/acm-hub-ca-policy.yaml
+  - templates/policies/application-policies.yaml
+  - templates/policies/managedclustersetbinding.yaml
+  - templates/policies/ocp-gitops-policy.yaml
+  - templates/policies/private-repo-policies.yaml
+  - templates/provision/clusterdeployment.yaml
+  - templates/provision/clusterpool.yaml
+  - templates/provision/imported-clusters.yaml
+  - templates/provision/managedclusterset.yaml
+  - templates/provision/secrets-aws.yaml
+  - templates/provision/secrets-azure.yaml
+  - templates/provision/secrets-common.yaml
+release:
+  name: release-test
+tests:
+  - it: Should produce no documents when clusterGroupSuperSubChart is true
+    set:
+      global.clusterGroupSuperSubChart: true
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: Should produce multiclusterhub when clusterGroupSuperSubChart is false (default)
+    template: templates/multiclusterhub.yaml
+    asserts:
+      - hasDocuments:
+          count: 1
+      - isKind:
+          of: MultiClusterHub

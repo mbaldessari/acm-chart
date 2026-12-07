@@ -1,3 +1,4 @@
+{{- if not .Values.global.clusterGroupSuperSubChart }}
 {{- range .Values.clusterGroup.managedClusterGroups }}
 {{- $group := . }}
 
@@ -66,3 +67,4 @@ spec:
 {{ include "acm.klusterletAddonConfig" (dict "name" $deploymentName) }}
 {{- end }}{{- /* range $group.clusterDeployments */}}
 {{- end }}{{- /* range .Values.clusterGroup.managedClusterGroups */}}
+{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}

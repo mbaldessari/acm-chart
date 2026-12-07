@@ -1,3 +1,4 @@
+{{- if .Values.global.clusterGroupSuperSubChart }}
 {{- $argoNamespace := include "super.argocdnamespace" . | trim }}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -73,3 +74,4 @@ spec:
     kind: Route
     jsonPointers:
     - /status
+{{- end }}{{/* if global.clusterGroupSuperSubChart */}}

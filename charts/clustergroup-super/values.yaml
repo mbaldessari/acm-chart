@@ -1,4 +1,5 @@
 global:
+  clusterGroupSuperSubChart: false
   pattern: ""
   repoURL: ""
   originURL: ""

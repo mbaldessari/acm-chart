@@ -1,4 +1,5 @@
 global:
+  clusterGroupSuperSubChart: true
   pattern: multicloud-gitops
   repoURL: https://github.com/example/multicloud-gitops
   originURL: https://github.com/example/multicloud-gitops
