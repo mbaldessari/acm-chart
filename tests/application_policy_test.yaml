@@ -147,7 +147,7 @@ tests:
             namespace: openshift-gitops
 
   # Tests for super chart source configuration
-  - it: Should use chart clustergroup-super when no git overrides are set
+  - it: Should use chart acm when no git overrides are set
     values:
       - ./clusterselector_values.yaml
     set:
@@ -161,7 +161,7 @@ tests:
           value: group-one-clustergroup-policy
         equal:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].chart
-          value: clustergroup-super
+          value: acm
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy
@@ -198,7 +198,7 @@ tests:
           value: group-one-clustergroup-policy
         equal:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].path
-          value: "charts/clustergroup-super"
+          value: "."
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy
@@ -265,7 +265,7 @@ tests:
           value: group-one-clustergroup-policy
         lengthEqual:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].helm.parameters
-          count: 20 # 19 (in the helper) + 1 (clusterGroup.name); helmOverrides now in values block
+          count: 22 # 20 (in the helper) + 1 (global.clusterGroupSuperSubChart) + 1 (clustergroup-super.clusterGroup.name)
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy
@@ -318,7 +318,7 @@ tests:
           value: group-one-clustergroup-policy
         lengthEqual:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].helm.parameters
-          count: 20 # 19 (in the helper) + 1 (clusterGroup.name); helmOverrides now in values block
+          count: 22 # 20 (in the helper) + 1 (global.clusterGroupSuperSubChart) + 1 (clustergroup-super.clusterGroup.name)
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy
