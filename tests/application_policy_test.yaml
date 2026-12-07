@@ -173,7 +173,7 @@ tests:
           value: group-one-clustergroup-policy
         equal:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].targetRevision
-          value: "0.1.0"
+          value: "0.2.12"
       - documentSelector:
           path: metadata.name
           value: group-one-clustergroup-policy

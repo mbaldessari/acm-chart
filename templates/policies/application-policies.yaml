@@ -95,7 +95,7 @@ spec:
                         {{- $superChartGitRevision = $.Values.main.multiSourceConfig.superChartGitRevision }}
                       {{- end }}
                     - repoURL: {{ coalesce $superChartGitRepoUrl $.Values.global.multiSourceRepoUrl }}
-                      targetRevision: {{ coalesce $superChartGitRevision $.Values.global.multiSourceTargetRevision }}
+                      targetRevision: {{ coalesce $superChartGitRevision $.Chart.Version }}
                       {{- if and $.Values.main $.Values.main.multiSourceConfig (hasKey $.Values.main.multiSourceConfig "superChartGitRepoUrl") }}
                       path: "."
                       {{- else }}
