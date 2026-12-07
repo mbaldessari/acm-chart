@@ -146,8 +146,8 @@ tests:
             name: openshift-gitops-argocd-server
             namespace: openshift-gitops
 
-  # Tests for super chart source configuration
-  - it: Should use chart acm when no git overrides are set
+  # Tests for super chart source derivation from ACM app entry
+  - it: Should derive git source when ACM app has repoURL and chartVersion without chart field
     values:
       - ./clusterselector_values.yaml
     set:
@@ -155,6 +155,56 @@ tests:
         multiSourceSupport: true
         multiSourceRepoUrl: "https://charts.example.com"
         multiSourceTargetRevision: "0.1.0"
+    asserts:
+      - documentSelector:
+          path: metadata.name
+          value: group-one-clustergroup-policy
+        equal:
+          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].path
+          value: "."
+      - documentSelector:
+          path: metadata.name
+          value: group-one-clustergroup-policy
+        equal:
+          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].repoURL
+          value: "https://github.com/mbaldessari/acm-chart"
+      - documentSelector:
+          path: metadata.name
+          value: group-one-clustergroup-policy
+        equal:
+          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].targetRevision
+          value: "clusterplatform"
+      - documentSelector:
+          path: metadata.name
+          value: group-one-clustergroup-policy
+        isNull:
+          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].chart
+
+  - it: Should use published chart when ACM app has chart field
+    values:
+      - ./clusterselector_values.yaml
+    set:
+      global:
+        multiSourceSupport: true
+        multiSourceRepoUrl: "https://charts.example.com"
+        multiSourceTargetRevision: "0.1.0"
+      clusterGroup:
+        managedClusterGroups:
+          exampleRegion:
+            name: group-one
+            acmlabels:
+              - name: clusterGroup
+                value: group-one
+            helmOverrides:
+              - name: clusterGroup.isHubCluster
+                value: false
+        applications:
+          acm:
+            name: acm
+            namespace: open-cluster-management
+            project: hub
+            chart: acm
+            chartVersion: "0.2.12"
     asserts:
       - documentSelector:
           path: metadata.name
@@ -179,43 +229,6 @@ tests:
           value: group-one-clustergroup-policy
         isNull:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].path
-
-  - it: Should use path when superChartGitRepoUrl is set
-    values:
-      - ./clusterselector_values.yaml
-    set:
-      global:
-        multiSourceSupport: true
-        multiSourceRepoUrl: "https://charts.example.com"
-        multiSourceTargetRevision: "0.1.0"
-      main:
-        multiSourceConfig:
-          superChartGitRepoUrl: "https://github.com/example/acm-chart"
-          superChartGitRevision: "feature-branch"
-    asserts:
-      - documentSelector:
-          path: metadata.name
-          value: group-one-clustergroup-policy
-        equal:
-          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].path
-          value: "."
-      - documentSelector:
-          path: metadata.name
-          value: group-one-clustergroup-policy
-        equal:
-          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].repoURL
-          value: "https://github.com/example/acm-chart"
-      - documentSelector:
-          path: metadata.name
-          value: group-one-clustergroup-policy
-        equal:
-          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].targetRevision
-          value: "feature-branch"
-      - documentSelector:
-          path: metadata.name
-          value: group-one-clustergroup-policy
-        isNull:
-          path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].chart
 
   - it: Should pass clusterGroupSource config in values block
     values:

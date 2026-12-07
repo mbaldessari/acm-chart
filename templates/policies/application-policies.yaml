@@ -85,18 +85,30 @@ spec:
                       {{- if and $.Values.main $.Values.main.multiSourceConfig }}
                         {{- $clusterGroupChartGitRevision = $.Values.main.multiSourceConfig.clusterGroupChartGitRevision }}
                       {{- end }}
-                      {{/* Resolve super chart source config */}}
-                      {{- $superChartGitRepoUrl := "" }}
-                      {{- if and $.Values.main $.Values.main.multiSourceConfig }}
-                        {{- $superChartGitRepoUrl = $.Values.main.multiSourceConfig.superChartGitRepoUrl }}
+                      {{/* Derive super chart source from ACM app entry in clusterGroup.applications,
+                           following the same pattern as clustergroup-chart/templates/plumbing/applications.yaml:
+                           when chartVersion is set and chart is not, it's a git source */}}
+                      {{- $acmApp := dict }}
+                      {{- if and $.Values.clusterGroup $.Values.clusterGroup.applications }}
+                        {{- if hasKey $.Values.clusterGroup.applications "acm" }}
+                          {{- $acmApp = index $.Values.clusterGroup.applications "acm" }}
+                        {{- end }}
                       {{- end }}
-                      {{- $superChartGitRevision := "" }}
-                      {{- if and $.Values.main $.Values.main.multiSourceConfig }}
-                        {{- $superChartGitRevision = $.Values.main.multiSourceConfig.superChartGitRevision }}
+                      {{- $superChartRepoUrl := "" }}
+                      {{- $superChartRevision := "" }}
+                      {{- $superChartIsGit := false }}
+                      {{- if $acmApp }}
+                        {{- if $acmApp.chartVersion }}
+                          {{- $superChartRevision = $acmApp.chartVersion }}
+                          {{- if and $acmApp.repoURL (not $acmApp.chart) }}
+                            {{- $superChartRepoUrl = $acmApp.repoURL }}
+                            {{- $superChartIsGit = true }}
+                          {{- end }}
+                        {{- end }}
                       {{- end }}
-                    - repoURL: {{ coalesce $superChartGitRepoUrl $.Values.global.multiSourceRepoUrl }}
-                      targetRevision: {{ coalesce $superChartGitRevision $.Chart.Version }}
-                      {{- if and $.Values.main $.Values.main.multiSourceConfig (hasKey $.Values.main.multiSourceConfig "superChartGitRepoUrl") }}
+                    - repoURL: {{ coalesce $superChartRepoUrl $.Values.global.multiSourceRepoUrl }}
+                      targetRevision: {{ coalesce $superChartRevision $.Chart.Version }}
+                      {{- if $superChartIsGit }}
                       path: "."
                       {{- else }}
                       chart: acm
