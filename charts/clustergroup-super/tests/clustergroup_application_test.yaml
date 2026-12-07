@@ -112,6 +112,65 @@ tests:
           path: spec.sources[1].helm.valueFiles
           content: "$patternref/overrides/values-AWS.yaml"
 
+  - it: Should use variants directory paths when vpNewFolderDir is true
+    values:
+      - ./test_values.yaml
+    set:
+      global:
+        vpNewFolderDir: true
+    asserts:
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/values-global.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-group-one.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-AWS.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-AWS-4.14.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-AWS-group-one.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-4.14-group-one.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-spoke1.yaml"
+      - notContains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/values-group-one.yaml"
+
+  - it: Should use flat value file paths when vpNewFolderDir is not set
+    values:
+      - ./test_values.yaml
+    asserts:
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/values-global.yaml"
+      - contains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/values-group-one.yaml"
+      - notContains:
+          path: spec.sources[1].helm.valueFiles
+          content: "$patternref/variants/group-one/values-group-one.yaml"
+
+  - it: Should pass vpNewFolderDir as helm parameter
+    values:
+      - ./test_values.yaml
+    set:
+      global:
+        vpNewFolderDir: true
+    asserts:
+      - contains:
+          path: spec.sources[1].helm.parameters
+          content:
+            name: global.vpNewFolderDir
+            value: "true"
+
   - it: Should pass through helmOverrides in parameters
     values:
       - ./test_values.yaml

@@ -17,6 +17,23 @@ Mirrors clustergroup.app.globalvalues.prefixedvaluefiles from the clustergroup c
 but uses literal $.Values.global.* values (already resolved by ACM on the spoke).
 */}}
 {{- define "super.globalvalues.prefixedvaluefiles" -}}
+{{- if $.Values.global.vpNewFolderDir }}
+- "$patternref/values-global.yaml"
+- "$patternref/variants/{{ $.Values.clusterGroup.name }}/values-{{ $.Values.clusterGroup.name }}.yaml"
+{{- if $.Values.global.clusterPlatform }}
+- "$patternref/variants/{{ $.Values.clusterGroup.name }}/values-{{ $.Values.global.clusterPlatform }}.yaml"
+  {{- if $.Values.global.clusterVersion }}
+- "$patternref/variants/{{ $.Values.clusterGroup.name }}/values-{{ $.Values.global.clusterPlatform }}-{{ $.Values.global.clusterVersion }}.yaml"
+  {{- end }}
+- "$patternref/variants/{{ $.Values.clusterGroup.name }}/values-{{ $.Values.global.clusterPlatform }}-{{ $.Values.clusterGroup.name }}.yaml"
+{{- end }}
+{{- if $.Values.global.clusterVersion }}
+- "$patternref/variants/{{ $.Values.clusterGroup.name }}/values-{{ $.Values.global.clusterVersion }}-{{ $.Values.clusterGroup.name }}.yaml"
+{{- end }}
+{{- if $.Values.global.localClusterName }}
+- "$patternref/variants/{{ $.Values.clusterGroup.name }}/values-{{ $.Values.global.localClusterName }}.yaml"
+{{- end }}
+{{- else }}
 - "$patternref/values-global.yaml"
 - "$patternref/values-{{ $.Values.clusterGroup.name }}.yaml"
 {{- if $.Values.global.clusterPlatform }}
@@ -32,6 +49,7 @@ but uses literal $.Values.global.* values (already resolved by ACM on the spoke)
 {{- if $.Values.global.localClusterName }}
 - "$patternref/values-{{ $.Values.global.localClusterName }}.yaml"
 {{- end }}
+{{- end }} {{/* if $.Values.global.vpNewFolderDir */}}
 {{- if $.Values.global.extraValueFiles }}
 {{- range $.Values.global.extraValueFiles }}
 - "$patternref/{{ . }}"
@@ -97,4 +115,6 @@ These are all literal values (already resolved by ACM).
   value: {{ $.Values.global.gitOpsSubNamespace | default "" }}
 - name: global.vpArgoNamespace
   value: {{ $.Values.global.vpArgoNamespace }}
+- name: global.vpNewFolderDir
+  value: {{ $.Values.global.vpNewFolderDir | quote | default "false" }}
 {{- end }}
