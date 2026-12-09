@@ -118,43 +118,42 @@ spec:
                         values: |
                           global:
                             clusterGroupSuperSubChart: true
-                          clustergroup-super:
-                            clusterGroup:
-                              sharedValueFiles:
-                              {{- range $.Values.clusterGroup.sharedValueFiles }}
-                              - {{ . | quote }}
-                              {{- end }}
-                            extraParametersNested:
-                            {{- range $k, $v := $.Values.extraParametersNested }}
-                              {{ $k }}: {{ printf "%s" $v | quote }}
+                          clusterGroup:
+                            sharedValueFiles:
+                            {{- range $.Values.clusterGroup.sharedValueFiles }}
+                            - {{ . | quote }}
                             {{- end }}
-                            clusterGroupSource:
-                              useGitRepo: {{ if and $.Values.main $.Values.main.multiSourceConfig (hasKey $.Values.main.multiSourceConfig "clusterGroupGitRepoUrl") }}true{{ else }}false{{ end }}
-                              gitRepoUrl: {{ $clusterGroupGitRepoUrl | default "" | quote }}
-                              gitRevision: {{ $clusterGroupChartGitRevision | default "" | quote }}
-                            {{- if or .helmOverrides .fileParameters .extraValueFiles }}
-                            innerApp:
-                            {{- if .helmOverrides }}
-                              helmOverrides:
-                              {{- range .helmOverrides }}
-                              - name: {{ .name }}
-                                value: {{ .value | quote }}
-                              {{- end }}
+                          extraParametersNested:
+                          {{- range $k, $v := $.Values.extraParametersNested }}
+                            {{ $k }}: {{ printf "%s" $v | quote }}
+                          {{- end }}
+                          clusterGroupSource:
+                            useGitRepo: {{ if and $.Values.main $.Values.main.multiSourceConfig (hasKey $.Values.main.multiSourceConfig "clusterGroupGitRepoUrl") }}true{{ else }}false{{ end }}
+                            gitRepoUrl: {{ $clusterGroupGitRepoUrl | default "" | quote }}
+                            gitRevision: {{ $clusterGroupChartGitRevision | default "" | quote }}
+                          {{- if or .helmOverrides .fileParameters .extraValueFiles }}
+                          innerApp:
+                          {{- if .helmOverrides }}
+                            helmOverrides:
+                            {{- range .helmOverrides }}
+                            - name: {{ .name }}
+                              value: {{ .value | quote }}
                             {{- end }}
-                            {{- if .fileParameters }}
-                              fileParameters:
-                              {{- range .fileParameters }}
-                              - name: {{ .name }}
-                                path: {{ .path }}
-                              {{- end }}
+                          {{- end }}
+                          {{- if .fileParameters }}
+                            fileParameters:
+                            {{- range .fileParameters }}
+                            - name: {{ .name }}
+                              path: {{ .path }}
                             {{- end }}
-                            {{- if .extraValueFiles }}
-                              extraValueFiles:
-                              {{- range .extraValueFiles }}
-                              - {{ . | quote }}
-                              {{- end }}
+                          {{- end }}
+                          {{- if .extraValueFiles }}
+                            extraValueFiles:
+                            {{- range .extraValueFiles }}
+                            - {{ . | quote }}
                             {{- end }}
-                            {{- end }}
+                          {{- end }}
+                          {{- end }}
                         valueFiles:
                         {{- include "acm.app.policies.multisourcevaluefiles" (merge (dict "Values" $.Values) .) | nindent 24 }}
                         {{- range $valueFile := .extraValueFiles }}
@@ -164,12 +163,12 @@ spec:
                         {{- include "acm.app.policies.helmparameters" $ | nindent 24 }}
                         - name: global.clusterGroupSuperSubChart
                           value: "true"
-                        - name: clustergroup-super.clusterGroup.name
+                        - name: clusterGroup.name
                           value: {{ $group.name }}
-                        - name: clustergroup-super.clusterGroup.variantDir
+                        - name: clusterGroup.variantDir
                           value: {{ $.Values.clusterGroup.name }}
                         {{- range $k, $v := $.Values.extraParametersNested }}
-                        - name: clustergroup-super.{{ $k }}
+                        - name: {{ $k }}
                           value: {{ printf "%s" $v | quote }}
                         {{- end }}
                   {{- else }}

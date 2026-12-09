@@ -39,6 +39,8 @@ clusterGroup:
       # -- The catalog source for this subscription
       source: redhat-operators
   # -- The set of cluters managed by ACM which is running inside this clusterGroup
+  sharedValueFiles: []
+  variantDir: ""
   managedClusterGroups: {}
 #    testRegion:
 #      name: region-one
@@ -69,6 +71,20 @@ clusterGroup:
 #      labels:
 #        - name: clusterGroup
 #          value: region-two
+
+# Source configuration for the inner clustergroup chart (used only in super chart mode)
+clusterGroupSource:
+  useGitRepo: false
+  gitRepoUrl: ""
+  gitRevision: ""
+
+# Per-managedClusterGroup overrides for the inner Application (used only in super chart mode)
+innerApp:
+  helmOverrides: []
+  fileParameters: []
+  extraValueFiles: []
+
+extraParametersNested: {}
 
 acm:
   # -- MultiClusterHub spec (empty by default)

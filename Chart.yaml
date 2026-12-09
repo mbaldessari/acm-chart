@@ -4,7 +4,4 @@ keywords:
 - pattern
 name: acm
 version: 0.2.12
-dependencies:
-  - name: clustergroup-super
-    version: "0.1.0"
-    condition: global.clusterGroupSuperSubChart
+dependencies: []

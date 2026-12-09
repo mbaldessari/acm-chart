@@ -234,7 +234,7 @@ tests:
         contains:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].helm.parameters
           content:
-            name: clustergroup-super.clusterGroup.name
+            name: clusterGroup.name
             value: east
       - documentSelector:
           path: metadata.name
@@ -242,5 +242,5 @@ tests:
         contains:
           path: spec.policy-templates[0].objectDefinition.spec.object-templates[1].objectDefinition.spec.sources[1].helm.parameters
           content:
-            name: clustergroup-super.clusterGroup.name
+            name: clusterGroup.name
             value: west

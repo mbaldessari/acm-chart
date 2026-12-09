@@ -1,13 +1,13 @@
-suite: Test clustergroup-super chart
+suite: Test super clustergroup application
 templates:
-  - templates/clustergroup-application.yaml
+  - templates/super/clustergroup-application.yaml
 release:
   name: release-test
 tests:
 
   - it: Should create an ArgoCD Application for the clustergroup chart
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - isKind:
           of: Application
@@ -18,9 +18,18 @@ tests:
           path: metadata.namespace
           value: openshift-gitops
 
+  - it: Should not render when clusterGroupSuperSubChart is false
+    values:
+      - ./super_test_values.yaml
+    set:
+      global.clusterGroupSuperSubChart: false
+    asserts:
+      - hasDocuments:
+          count: 0
+
   - it: Should point to clustergroup helm chart by default
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - equal:
           path: spec.sources[1].chart
@@ -36,7 +45,7 @@ tests:
 
   - it: Should use git repo path when clusterGroupSource.useGitRepo is true
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       clusterGroupSource:
         useGitRepo: true
@@ -57,7 +66,7 @@ tests:
 
   - it: Should include standard value files with platform and version
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - contains:
           path: spec.sources[1].helm.valueFiles
@@ -83,7 +92,7 @@ tests:
 
   - it: Should resolve sharedValueFiles via tpl with spoke values
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - contains:
           path: spec.sources[1].helm.valueFiles
@@ -94,7 +103,7 @@ tests:
 
   - it: Should produce empty sharedValueFiles when none are defined
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       clusterGroup.sharedValueFiles: []
     asserts:
@@ -104,7 +113,7 @@ tests:
 
   - it: Should use variants directory paths when vpNewFolderDir is true
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       global:
         vpNewFolderDir: true
@@ -136,7 +145,7 @@ tests:
 
   - it: Should use flat value file paths when vpNewFolderDir is not set
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - contains:
           path: spec.sources[1].helm.valueFiles
@@ -150,7 +159,7 @@ tests:
 
   - it: Should pass vpNewFolderDir as helm parameter
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       global:
         vpNewFolderDir: true
@@ -163,7 +172,7 @@ tests:
 
   - it: Should pass through helmOverrides in parameters
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - contains:
           path: spec.sources[1].helm.parameters
@@ -173,7 +182,7 @@ tests:
 
   - it: Should pass through global values as helm parameters
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - contains:
           path: spec.sources[1].helm.parameters
@@ -193,7 +202,7 @@ tests:
 
   - it: Should set prune false when deletePattern is none
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     asserts:
       - equal:
           path: spec.syncPolicy.automated.prune
@@ -201,7 +210,7 @@ tests:
 
   - it: Should set prune true when deletePattern is not none
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       global.deletePattern: "DeleteChildApps"
     asserts:
@@ -211,7 +220,7 @@ tests:
 
   - it: Should pass innerApp.extraValueFiles through
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       innerApp:
         helmOverrides: []
@@ -225,7 +234,7 @@ tests:
 
   - it: Should pass fileParameters through
     values:
-      - ./test_values.yaml
+      - ./super_test_values.yaml
     set:
       innerApp:
         helmOverrides: []
