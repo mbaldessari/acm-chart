@@ -119,6 +119,11 @@ spec:
                           global:
                             clusterGroupSuperSubChart: true
                           clustergroup-super:
+                            clusterGroup:
+                              sharedValueFiles:
+                              {{- range $.Values.clusterGroup.sharedValueFiles }}
+                              - {{ . | quote }}
+                              {{- end }}
                             extraParametersNested:
                             {{- range $k, $v := $.Values.extraParametersNested }}
                               {{ $k }}: {{ printf "%s" $v | quote }}
