@@ -5,8 +5,8 @@ main:
     channel: "gitops-1.22"
 
 global:
-  # -- When true, only the clustergroup-super subchart renders; when false (default), all parent templates render except the subchart
-  clusterGroupSuperSubChart: false
+  # -- When true, renders only the wrapper Application that delegates to the clustergroup chart; when false (default), renders all ACM hub templates (policies, provisioning, multiclusterhub)
+  clusterGroupWrapperChart: false
   # -- List of additional value files to be passed to the pattern
   extraValueFiles: []
   pattern: none

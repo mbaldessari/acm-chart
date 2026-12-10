@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 {{- range .Values.clusterGroup.managedClusterGroups }}
 {{- if or .clusterPools .clusterDeployments }}{{- /* We only create ManagedClusterSets if there are clusterPools or clusterDeployments defined */}}
 ---
@@ -12,4 +12,4 @@ metadata:
 
 {{- end }}{{- /* if .clusterPools) */}}
 {{- end }}{{- /* range .Values.clusterGroup.managedClusterGroups */}}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}

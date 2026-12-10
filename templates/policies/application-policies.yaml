@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 # TODO: Also create a GitOpsCluster.apps.open-cluster-management.io
 {{- range .Values.clusterGroup.managedClusterGroups }}
 {{- $group := . }}
@@ -57,14 +57,14 @@ spec:
                 kind: Application
                 metadata:
                   {{- if $.Values.global.multiSourceSupport }}
-                  name: {{ $.Values.global.pattern }}-{{ .name }}-bootstrap
+                  name: {{ $.Values.global.pattern }}-{{ .name }}-wrapper
                   {{- else }}
                   name: {{ $.Values.global.pattern }}-{{ .name }}
                   {{- end }}
                   namespace: {{ $.Values.global.vpArgoNamespace }}
                   annotations:
                     notice.argocd.argoproj.io/severity: info
-                    notice.argocd.argoproj.io/content: "App of Apps bootstrap"
+                    notice.argocd.argoproj.io/content: "App of Apps wrapper"
                   labels:
                     validatedpatterns.io/pattern: {{ $.Values.global.pattern }}
                   finalizers:
@@ -117,7 +117,7 @@ spec:
                         ignoreMissingValueFiles: true
                         values: |
                           global:
-                            clusterGroupSuperSubChart: true
+                            clusterGroupWrapperChart: true
                           extraParametersNested:
                           {{- range $k, $v := $.Values.extraParametersNested }}
                             {{ $k }}: {{ printf "%s" $v | quote }}
@@ -156,7 +156,7 @@ spec:
                         {{- end }}
                         parameters:
                         {{- include "acm.app.policies.helmparameters" $ | nindent 24 }}
-                        - name: global.clusterGroupSuperSubChart
+                        - name: global.clusterGroupWrapperChart
                           value: "true"
                         - name: clusterGroup.name
                           value: {{ $group.name }}
@@ -208,7 +208,7 @@ spec:
                     namespace: {{ $argoDestNamespace }}
                   info:
                     - name: "VP"
-                      value: "https://validatedpatterns.io BOOTSTRAP"
+                      value: "https://validatedpatterns.io WRAPPER"
                   syncPolicy:
                     automated:
                     {{- if ($.Values.global.deletePattern | ne "none" ) }}
@@ -264,4 +264,4 @@ spec:
 ---
 {{- end }}
 {{- end }}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}

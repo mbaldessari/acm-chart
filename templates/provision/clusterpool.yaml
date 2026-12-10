@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 {{- range .Values.clusterGroup.managedClusterGroups }}
 {{- $group := . }}
 {{- range .clusterPools }}
@@ -81,4 +81,4 @@ spec:
 {{- end }}{{- /* range .range clusters */}}
 {{- end }}{{- /* range .clusterPools */}}
 {{- end }}{{- /* range .Values.clusterGroup.managedClusterGroups */}}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}

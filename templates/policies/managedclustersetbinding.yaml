@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 # ManagedClusterSetBinding is required for the Placement API to schedule
 # clusters from the default ManagedClusterSet in this namespace.
 {{- if .Values.clusterGroup.managedClusterGroups }}
@@ -11,4 +11,4 @@ metadata:
 spec:
   clusterSet: default
 {{- end }}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}

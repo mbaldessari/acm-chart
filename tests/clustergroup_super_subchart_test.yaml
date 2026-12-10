@@ -1,4 +1,4 @@
-suite: Test clusterGroupSuperSubChart toggle suppresses parent templates
+suite: Test clusterGroupWrapperChart toggle suppresses parent templates
 templates:
   - templates/multiclusterhub.yaml
   - templates/policies/acm-hub-ca-policy.yaml
@@ -16,14 +16,14 @@ templates:
 release:
   name: release-test
 tests:
-  - it: Should produce no documents when clusterGroupSuperSubChart is true
+  - it: Should produce no documents when clusterGroupWrapperChart is true
     set:
-      global.clusterGroupSuperSubChart: true
+      global.clusterGroupWrapperChart: true
     asserts:
       - hasDocuments:
           count: 0
 
-  - it: Should produce multiclusterhub when clusterGroupSuperSubChart is false (default)
+  - it: Should produce multiclusterhub when clusterGroupWrapperChart is false (default)
     template: templates/multiclusterhub.yaml
     asserts:
       - hasDocuments:

@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 # We copy the vp-private-repo-credentials from the ArgoCD namespace
 # to the "open-cluster-management" via the "private-hub-policy"
 #
@@ -153,4 +153,4 @@ spec:
 ---
 {{ end }}{{- /* if ishubcluster */}}
 {{- end }}{{- /* if $.Values.global.privateRepo */}}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}

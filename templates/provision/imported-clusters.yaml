@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 {{- range .Values.acm.importedClusters }}
 {{- include "acm.imported.validateEntry" . }}
 {{- $secretName := .secretName }}
@@ -42,4 +42,4 @@ spec:
 ---
 {{ include "acm.klusterletAddonConfig" (dict "name" $clusterName) }}
 {{- end }}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}

@@ -1,4 +1,4 @@
-{{- if .Values.global.clusterGroupSuperSubChart }}
+{{- if .Values.global.clusterGroupWrapperChart }}
 {{- $argoNamespace := include "super.argocdnamespace" . | trim }}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -38,7 +38,7 @@ spec:
         {{- end }}
         parameters:
         {{- include "super.globalvalues.helmparameters" $ | nindent 8 }}
-        - name: global.clusterGroupSuperSubChart
+        - name: global.clusterGroupWrapperChart
           value: "false"
         - name: clusterGroup.name
           value: {{ $.Values.clusterGroup.name }}
@@ -79,4 +79,4 @@ spec:
     kind: Route
     jsonPointers:
     - /status
-{{- end }}{{/* if global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if global.clusterGroupWrapperChart */}}

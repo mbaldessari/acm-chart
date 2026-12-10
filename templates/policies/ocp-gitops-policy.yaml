@@ -1,4 +1,4 @@
-{{- if not .Values.global.clusterGroupSuperSubChart }}
+{{- if not .Values.global.clusterGroupWrapperChart }}
 {{- range .Values.clusterGroup.managedClusterGroups }}
 {{- $group := . }}
 apiVersion: policy.open-cluster-management.io/v1
@@ -211,4 +211,4 @@ spec:
   ) | nindent 2 }}
 ---
 {{- end }}
-{{- end }}{{/* if not global.clusterGroupSuperSubChart */}}
+{{- end }}{{/* if not global.clusterGroupWrapperChart */}}
