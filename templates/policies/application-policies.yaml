@@ -64,7 +64,7 @@ spec:
                   namespace: {{ $.Values.global.vpArgoNamespace }}
                   annotations:
                     notice.argocd.argoproj.io/severity: info
-                    notice.argocd.argoproj.io/content: "App of Apps"
+                    notice.argocd.argoproj.io/content: "App of Apps bootstrap"
                   labels:
                     validatedpatterns.io/pattern: {{ $.Values.global.pattern }}
                   finalizers:
