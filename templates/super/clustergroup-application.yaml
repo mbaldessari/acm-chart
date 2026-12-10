@@ -35,6 +35,8 @@ spec:
         {{- end }}
         parameters:
         {{- include "super.globalvalues.helmparameters" $ | nindent 8 }}
+        - name: global.clusterGroupSuperSubChart
+          value: "false"
         - name: clusterGroup.name
           value: {{ $.Values.clusterGroup.name }}
         {{- range $k, $v := $.Values.extraParametersNested }}

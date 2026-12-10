@@ -180,6 +180,16 @@ tests:
             name: clusterGroup.isHubCluster
             value: "false"
 
+  - it: Should set clusterGroupSuperSubChart to false for inner app
+    values:
+      - ./super_test_values.yaml
+    asserts:
+      - contains:
+          path: spec.sources[1].helm.parameters
+          content:
+            name: global.clusterGroupSuperSubChart
+            value: "false"
+
   - it: Should pass through global values as helm parameters
     values:
       - ./super_test_values.yaml
