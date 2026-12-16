@@ -72,6 +72,8 @@ Default always defined valueFiles to be included when pushing the cluster wide a
   value: '{{ `{{ (split "." (lookup "config.openshift.io/v1" "Ingress" "" "cluster").spec.domain)._1 }}` }}'
 - name: global.clusterPlatform
   value: '{{ `{{ (lookup "config.openshift.io/v1" "Infrastructure" "" "cluster").spec.platformSpec.type }}` }}'
+- name: global.clusterRegion
+  value: '{{ `{{ $infra := (lookup "config.openshift.io/v1" "Infrastructure" "" "cluster") }}{{ if $infra.status.platformStatus.aws }}{{ $infra.status.platformStatus.aws.region }}{{ else if $infra.status.platformStatus.gcp }}{{ $infra.status.platformStatus.gcp.region }}{{ else }}{{ index (index (lookup "v1" "Node" "" "").items 0).metadata.labels "topology.kubernetes.io/region" }}{{ end }}` }}'
 - name: global.multiSourceSupport
   value: {{ $.Values.global.multiSourceSupport | quote }}
 - name: global.multiSourceRepoUrl
